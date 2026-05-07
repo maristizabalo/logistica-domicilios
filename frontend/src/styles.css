@@ -1,0 +1,582 @@
+/* base reset mantiene dimensiones predecibles en todos los componentes. */
+* {
+  box-sizing: border-box;
+}
+
+/* root define colores y tipografia compartida. */
+:root {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --surface-soft: #eef3ef;
+  --ink: #17211c;
+  --muted: #66736b;
+  --line: #d9e1da;
+  --green: #26734d;
+  --green-soft: #dff1e7;
+  --blue: #246b9b;
+  --blue-soft: #dcecf6;
+  --orange: #b7672c;
+  --orange-soft: #f6e8d9;
+  --red: #b83c45;
+  --red-soft: #f7dddd;
+  --sidebar: #14352b;
+  --shadow: 0 12px 28px rgba(19, 35, 29, 0.08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* body ocupa todo el viewport sin margen externo. */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+}
+
+/* button y inputs heredan tipografia para consistencia. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* app-shell divide navegacion y area de trabajo. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* sidebar contiene marca y navegacion principal. */
+.sidebar {
+  background: var(--sidebar);
+  color: #f8fbf7;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 18px;
+}
+
+/* brand-block agrupa logo textual y subtitulo. */
+.brand-block {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-height: 48px;
+}
+
+/* brand-mark crea un identificador visual compacto. */
+.brand-mark {
+  align-items: center;
+  background: #f7d37a;
+  border-radius: 8px;
+  color: #1a211c;
+  display: grid;
+  font-weight: 800;
+  height: 42px;
+  justify-items: center;
+  width: 42px;
+}
+
+/* brand-block span muestra descripcion secundaria. */
+.brand-block span {
+  color: #cbd9d0;
+  display: block;
+  font-size: 0.84rem;
+  margin-top: 3px;
+}
+
+/* side-nav organiza opciones verticales. */
+.side-nav {
+  display: grid;
+  gap: 8px;
+}
+
+/* nav-button representa una opcion del menu. */
+.nav-button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #eaf1ec;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  text-align: left;
+}
+
+/* nav-button active indica la pantalla actual. */
+.nav-button.active,
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* content contiene la aplicacion interna. */
+.content {
+  min-width: 0;
+  overflow: auto;
+  padding: 22px;
+}
+
+/* workspace-frame limita ancho y conserva densidad visual. */
+.workspace-frame {
+  margin: 0 auto;
+  max-width: 1320px;
+}
+
+/* workspace-title identifica la superficie operativa. */
+.workspace-title {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* page-stack apila secciones con ritmo consistente. */
+.page-stack {
+  display: grid;
+  gap: 18px;
+}
+
+/* page-header alinea titulo y acciones. */
+.page-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+/* page-header h1 usa tamano moderado para herramienta operativa. */
+.page-header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* page-header p muestra contexto breve. */
+.page-header p {
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+/* page-action agrupa controles de cabecera. */
+.page-action {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+/* panel enmarca herramientas y tablas principales. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+/* compact-panel reduce espacio para controles secundarios. */
+.compact-panel {
+  box-shadow: none;
+}
+
+/* panel-header alinea titulo y metadatos. */
+.panel-header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+/* panel-header h2 mantiene escala apropiada dentro de paneles. */
+.panel-header h2 {
+  font-size: 1rem;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* panel-header span se usa para conteos y rangos. */
+.panel-header span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* stats-grid organiza metricas sin desplazar contenido. */
+.stats-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+}
+
+/* stat-card muestra una metrica individual. */
+.stat-card {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 14px;
+  min-height: 96px;
+  padding: 16px;
+}
+
+/* stat-icon contiene el icono de la metrica. */
+.stat-icon {
+  align-items: center;
+  border-radius: 8px;
+  display: grid;
+  height: 40px;
+  justify-items: center;
+  width: 40px;
+}
+
+/* stat-card span muestra la etiqueta. */
+.stat-card span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.88rem;
+}
+
+/* stat-card strong muestra el valor principal. */
+.stat-card strong {
+  display: block;
+  font-size: 1.75rem;
+  margin-top: 2px;
+}
+
+/* tonos semanticos de metricas. */
+.stat-card.blue .stat-icon {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.stat-card.green .stat-icon {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.stat-card.orange .stat-icon {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.stat-card.red .stat-icon {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* content-grid reparte tabla principal y alertas. */
+.content-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 0.85fr);
+}
+
+/* form-grid organiza formularios responsivos. */
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+}
+
+/* compact-form ajusta controles cortos. */
+.compact-form {
+  align-items: end;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+}
+
+/* label agrupa etiqueta y control. */
+label {
+  color: var(--muted);
+  display: grid;
+  font-size: 0.86rem;
+  gap: 6px;
+}
+
+/* wide-field ocupa toda la fila cuando el dato es largo. */
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+/* inputs comparten estilo y alto estable. */
+input,
+select,
+textarea {
+  background: #fbfcfb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 40px;
+  outline: none;
+  padding: 9px 10px;
+  width: 100%;
+}
+
+/* textarea permite observaciones sin romper el layout. */
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+/* focus resalta el control activo. */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 107, 155, 0.14);
+}
+
+/* icon-button define botones con icono lucide. */
+.icon-button {
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* text-button se usa para acciones explicitas. */
+.text-button {
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+}
+
+/* download-link reutiliza apariencia de boton en enlaces. */
+.download-link {
+  background: var(--blue);
+}
+
+/* download-link secondary distingue PDF. */
+.download-link.secondary {
+  background: var(--orange);
+}
+
+/* submit-button alinea el boton al final del formulario. */
+.submit-button {
+  align-self: end;
+}
+
+/* ghost representa acciones secundarias en filas. */
+.ghost {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+/* disabled comunica acciones no disponibles. */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+/* table-scroll evita desbordes horizontales en pantallas pequenas. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* table conserva ancho minimo para columnas operativas. */
+table {
+  border-collapse: collapse;
+  min-width: 760px;
+  width: 100%;
+}
+
+/* th define cabeceras escaneables. */
+th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 10px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* td define celdas con separacion consistente. */
+td {
+  border-top: 1px solid var(--line);
+  padding: 12px 10px;
+  vertical-align: middle;
+}
+
+/* td strong resalta datos principales. */
+td strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+/* td small muestra metadatos secundarios. */
+td small {
+  color: var(--muted);
+  display: block;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+/* row-actions alinea botones de accion de tabla. */
+.row-actions {
+  text-align: right;
+  width: 58px;
+}
+
+/* status-badge pinta estados compactos. */
+.status-badge {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-height: 26px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* tonos semanticos de estados. */
+.status-badge.ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-badge.warn {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.status-badge.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-badge.muted {
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+/* notice muestra errores de API. */
+.notice {
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+/* danger colorea errores y alertas criticas. */
+.notice.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* loading-row muestra carga en una linea. */
+.loading-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 14px;
+}
+
+/* empty-state rellena espacios sin datos. */
+.empty-state {
+  color: var(--muted);
+  padding: 18px 10px;
+  text-align: center;
+}
+
+/* alert-list apila alertas del dashboard. */
+.alert-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* alert-item representa una alerta individual. */
+.alert-item {
+  background: #fff8ed;
+  border: 1px solid #f1d2ae;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* alert-item span marca el tipo de alerta. */
+.alert-item span {
+  color: var(--orange);
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* alert-item p contiene el mensaje. */
+.alert-item p {
+  margin: 4px 0 0;
+}
+
+/* inline-summary muestra resumen de cobertura seleccionado. */
+.inline-summary {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+/* vehicle-cell alinea icono y tipo de vehiculo. */
+.vehicle-cell {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+/* media query adapta la aplicacion a tablets y moviles. */
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .side-nav {
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+  }
+
+  .content-grid,
+  .stats-grid,
+  .form-grid,
+  .compact-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* media query reduce espacios en telefonos. */
+@media (max-width: 640px) {
+  .content {
+    padding: 14px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .side-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-button {
+    min-width: 0;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+}
